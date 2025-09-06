@@ -3,7 +3,7 @@
 #
 
 # Add source to this project's executable.
-add_executable (Hangman "Hangman.cpp" "Hangman.h")
+add_executable (Hangman   "main.cpp" "state.cpp" "game.cpp" "console.cpp" "game.h" "state.h" "console.h")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET Hangman PROPERTY CXX_STANDARD 20)
