@@ -25,19 +25,21 @@ GameState::GameState(const std::string& word, const std::string& difficulty)
 void GameState::addGuess(char guess) {
     guess = std::toupper(static_cast<unsigned char>(guess));
 
-    // Ignore duplicate guesses
+    // If the guess was already made before, count it as a mistake
     if (std::find(guessed.begin(), guessed.end(), guess) != guessed.end()) {
         mistakes++;
         return;
     }
 
+    // Record the new guess
     guessed.push_back(guess);
 
-    // If not in word, it's a mistake
+    // If guess not in the word, it's a mistake
     if (secretWord.find(guess) == std::string::npos) {
         mistakes++;
     }
 }
+
 
 std::string GameState::getClue() const {
     std::string clue;
