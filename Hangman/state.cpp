@@ -34,10 +34,12 @@ void GameState::addGuess(char guess) {
     // Record the new guess
     guessed.push_back(guess);
 
+    // If guess not in the word, it's a mistake
     if (secretWord.find(guess) == std::string::npos) {
         mistakes++;
     }
 }
+
 
 
 std::string GameState::getClue() const {
